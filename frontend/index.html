@@ -1,226 +1,392 @@
 <!doctype html>
-<html lang="uz">
+<html lang="uz" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#153d4f">
-  <title>UyTop — Toshkent ijara kvartiralari</title>
+  <title>Feruza Estate — Toshkentda uzoq muddatli kvartira ijarasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="app variant-classic" id="app">
-    <header class="hero">
-      <nav class="nav shell" aria-label="Asosiy navigatsiya">
-        <button class="brand" id="home-button" type="button" aria-label="Barcha e'lonlar">
-          <span class="brand-mark">U</span><span>UyTop</span>
-        </button>
 
-        <div class="variant-picker" aria-label="Dizayn variantini tanlang">
-          <button class="active" type="button" data-variant="classic" aria-label="Ko‘k dizayn">
-            <span class="swatch swatch-classic"></span>
-          </button>
-          <button type="button" data-variant="warm" aria-label="Yashil dizayn">
-            <span class="swatch swatch-warm"></span>
-          </button>
-          <button type="button" data-variant="dark" aria-label="To‘q ko‘k dizayn">
-            <span class="swatch swatch-dark"></span>
-          </button>
-        </div>
+  <!-- 1. YOPISHIB TURUVCHI HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#" aria-label="Feruza Estate bosh sahifa">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+          </svg>
+        </span>
+        <span>Feruza Estate</span>
+      </a>
 
-        <div class="nav-actions">
-          <button class="nav-action" id="favorites-toggle" type="button" aria-pressed="false">
-            ♡ Sevimlilar <span id="favorites-count">0</span>
-          </button>
-          <button class="nav-action" id="theme-toggle" type="button" aria-pressed="false">
-            ☾ Tungi rejim
-          </button>
-          <button class="nav-action" id="open-auth" type="button">Kirish / Ro‘yxat</button>
-          <button class="add-listing-button" id="open-listing" type="button">+ E’lon qo‘shish</button>
-
-          <div class="menu-wrap">
-            <button
-              class="menu-button"
-              id="menu-button"
-              type="button"
-              aria-expanded="false"
-              aria-controls="main-menu"
-              aria-label="Asosiy menyu"
-            >☰</button>
-            <div class="main-menu" id="main-menu" role="menu">
-              <button type="button" data-menu-action="home" role="menuitem">Bosh sahifa</button>
-              <button type="button" data-menu-action="favorites" role="menuitem">Sevimlilar</button>
-              <button type="button" data-menu-action="listing" role="menuitem">E’lon qo‘shish</button>
-              <button type="button" data-menu-action="auth" role="menuitem" id="menu-auth">Kirish / Ro‘yxatdan o‘tish</button>
-            </div>
-          </div>
-
-          <a class="phone-link" href="tel:+998901234567">
-            <span>Biz bilan bog‘laning</span><strong>+998 90 123 45 67</strong>
-          </a>
-        </div>
+      <nav class="main-nav" aria-label="Asosiy bo‘limlar">
+        <a href="#kvartiralar">Kvartiralar</a>
+        <a href="#tumanlar">Tumanlar</a>
+        <a href="#jarayon">Jarayon</a>
+        <a href="#savollar">Savollar</a>
       </nav>
 
-      <div class="hero-content shell">
-        <p class="eyebrow">Toshkentdagi eng qulay uylar</p>
-        <h1>O‘z uyingizni bugun toping</h1>
-        <p class="hero-copy">Metroga yaqin, tekshirilgan va ishonchli kvartiralar to‘plami.</p>
-        <form class="search-box" id="search-form" role="search">
-          <label for="search-input">
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="m20 20-4-4"></path>
-            </svg>
-            <input
-              id="search-input"
-              type="search"
-              placeholder="Tuman, metro yoki manzilni yozing"
-              aria-label="E'lonlardan qidirish"
-            >
-          </label>
-          <button id="search-button" type="submit">Qidirish</button>
-        </form>
+      <div class="header-actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Qorong‘i rejimni yoqish" aria-pressed="false">
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a class="header-phone" href="tel:+998712004488" aria-label="Agentlik telefon raqami +998 71 200 44 88">
+          +998 71 200 44 88
+        </a>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main class="shell" id="apartments">
-      <div class="filter-row">
-        <div class="districts" id="district-filters" aria-label="Tuman bo‘yicha filtrlash"></div>
-        <select id="rooms-filter" aria-label="Xonalar sonini tanlang">
-          <option value="all">Barcha xonalar</option>
-          <option value="1">1 xonali</option>
-          <option value="2">2 xonali</option>
-          <option value="3">3 xonali</option>
-          <option value="4">4 xonali</option>
-        </select>
-      </div>
-
-      <div class="advanced-filters" aria-label="Qo‘shimcha filtrlar">
-        <label for="min-price">Min. narx ($)
-          <input id="min-price" type="number" min="0" placeholder="0">
-        </label>
-        <label for="max-price">Maks. narx ($)
-          <input id="max-price" type="number" min="0" placeholder="Istalgan">
-        </label>
-        <label for="sort-order">Saralash
-          <select id="sort-order">
-            <option value="recommended">Tavsiya etilgan</option>
-            <option value="price-low">Arzonidan boshlab</option>
-            <option value="price-high">Qimmatidan boshlab</option>
-          </select>
-        </label>
-        <span class="result-status" id="result-status" aria-live="polite"></span>
-      </div>
-
-      <div class="section-heading">
+  <main>
+    <!-- 2. HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
         <div>
-          <p>Bugungi takliflar</p>
-          <h2>Ijara kvartiralari</h2>
+          <span class="hero-eyebrow">Toshkent • Uzoq muddatli ijara</span>
+          <h1>Toshkentda ishonchli ijara kvartirasi</h1>
+          <p class="hero-lead">
+            Mulk hujjatlari tekshirilgan, egalari bilan bevosita kelishilgan 40 ta dolzarb kvartira bazasi. Ortiqcha va’dalarsiz — aniq narx, haqiqiy suratlar va rasmiy shartnoma.
+          </p>
+
+          <form class="search-panel" id="hero-search-form" aria-label="Kvartira qidirish formasi">
+            <div class="search-fields">
+              <div class="field">
+                <label for="filter-district">Tuman</label>
+                <select id="filter-district" name="district">
+                  <option value="all">Barcha tumanlar</option>
+                  <option value="Chilonzor">Chilonzor</option>
+                  <option value="Yunusobod">Yunusobod</option>
+                  <option value="Mirobod">Mirobod</option>
+                  <option value="Yakkasaroy">Yakkasaroy</option>
+                  <option value="Sergeli">Sergeli</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="filter-rooms">Xonalar soni</label>
+                <select id="filter-rooms" name="rooms">
+                  <option value="all">Istalgan</option>
+                  <option value="1">1 xonali</option>
+                  <option value="2">2 xonali</option>
+                  <option value="3">3 xonali</option>
+                  <option value="4">4+ xonali</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="filter-max-price">Oylik narx (gacha, \$)</label>
+                <input id="filter-max-price" name="maxPrice" type="number" min="100" step="50" placeholder="Masalan, 700">
+              </div>
+
+              <div class="field">
+                <label for="filter-furniture">Mebel holati</label>
+                <select id="filter-furniture" name="furniture">
+                  <option value="all">Barchasi</option>
+                  <option value="To‘liq mebelli">To‘liq mebelli</option>
+                  <option value="Qisman mebelli">Qisman mebelli</option>
+                  <option value="Mebelsiz">Mebelsiz</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="search-footer">
+              <span class="search-hint">Kamida 6 oylik ijara shartnomasi asosida</span>
+              <button class="btn-primary" type="submit">Kvartira qidirish</button>
+            </div>
+          </form>
         </div>
-        <span id="results-count" aria-live="polite"></span>
+
+        <aside class="hero-visual" aria-label="Toshkentdagi zamonaviy ijara kvartirasi">
+          <div class="hero-photo-wrap">
+            <img
+              class="hero-photo"
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85"
+              alt="Toshkent markazidagi yorug‘ va zamonaviy ijara kvartirasi interyeri"
+            >
+            <div class="hero-photo-badge">
+              <strong>Bepul ko‘rish va maslahat</strong>
+              <span>Mulk egasi bilan bevosita shartnoma</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. ISHONCH QATORI -->
+    <section class="trust-strip" aria-label="Ishonch kafolatlari">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <span class="trust-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Hujjatlar tekshiriladi</strong>
+            <span>Kadastr va mulkdor shaxsi oldindan tasdiqlanadi</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Joyida ko‘rilgan</strong>
+            <span>Mutaxassisimiz har bir kvartirani shaxsan ko‘zdan kechiradi</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Yozma shartnoma</strong>
+            <span>Tomonlar huquqlari va to‘lov tartibi aniq belgilanadi</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Ish vaqti 9:00–20:00</strong>
+            <span>Har kuni qo‘ng‘iroqlar va ko‘rishlarni tashkil qilamiz</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. IJARAGA KVARTIRALAR -->
+    <section class="section" id="kvartiralar">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Ijaraga kvartiralar</h2>
+            <p class="section-sub">Har bir kvartiraning 3 ta surati va to‘liq ma’lumotlari bilan tanishing</p>
+          </div>
+
+          <div class="listings-toolbar">
+            <button class="favorites-pill" id="toggle-favorites-only" type="button" aria-pressed="false">
+              <span>♡ Saqlanganlar:</span>
+              <strong id="fav-count">0</strong>
+            </button>
+
+            <label class="sr-only" for="sort-select">Saralash</label>
+            <select class="sort-select" id="sort-select" aria-label="E’lonlarni saralash">
+              <option value="newest">Saralash: Yangi e’lonlar</option>
+              <option value="price-asc">Narx: Arzonidan boshlab</option>
+              <option value="price-desc">Narx: Qimmatidan boshlab</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="active-filter-bar">
+          <span id="results-summary" aria-live="polite">40 ta kvartira mavjud</span>
+          <button class="reset-link" id="reset-filters-btn" type="button" hidden>Filtrlarni tozalash</button>
+        </div>
+
+        <div class="listings-grid" id="listings-grid"></div>
+
+        <div class="load-more-wrap" id="load-more-wrap">
+          <button class="btn-secondary" id="load-more-btn" type="button">Yana kvartiralarni ko‘rsatish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TUMANLAR BO‘YICHA -->
+    <section class="section districts-section" id="tumanlar">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Tumanlar bo‘yicha</h2>
+            <p class="section-sub">Kerakli tumanni tanlang — yuqoridagi ro‘yxat avtomatik filtrlanadi</p>
+          </div>
+        </div>
+
+        <div class="districts-list" id="districts-list"></div>
+      </div>
+    </section>
+
+    <!-- 6. IJARAGA OLISH UCH BOSQICHDA -->
+    <section class="section" id="jarayon">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Ijaraga olish uch bosqichda</h2>
+            <p class="section-sub">Tanishuvdan kalit topshirishgacha bo‘lgan tartib</p>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <h3>Variant tanlash</h3>
+            <p>Tuman, byudjet va xonalar soni bo‘yicha mos kvartiralarni tanlaysiz yoki mutaxassisimizdan ro‘yxat olasiz.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <h3>Ko‘rishga yozilish</h3>
+            <p>Sizga qulay vaqtda agentimiz hamrohligida kvartirani joyida ko‘rasiz, jihozlar va kommunal holatini tekshirasiz.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <h3>Shartnoma tuzish</h3>
+            <p>Mulk egasi bilan uchrashib, oylik to‘lov, depozit va muddat shartlari yozilgan rasmiy ijara shartnomasini imzolaysiz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. KO‘P SO‘RALADIGAN SAVOLLAR -->
+    <section class="section faq-section" id="savollar">
+      <div class="container faq-layout">
+        <div>
+          <h2>Ko‘p so‘raladigan savollar</h2>
+          <p class="section-sub">Ijara shartlari va to‘lovlar bo‘yicha qisqa javoblar.</p>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>
+              <span>Agentlik xizmat haqi qancha va qachon to‘lanadi?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p>Xizmat haqi birinchi oy ijara narxining 50 foizini tashkil etadi va faqat mulk egasi bilan ijara shartnomasi imzolanganidan keyin to‘lanadi. Kvartiralarni ko‘rish bepul.</p>
+          </details>
+
+          <details>
+            <summary>
+              <span>Depozit (kafolat puli) talab qilinadimi?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p>Aksariyat kvartira egalari mebel va maishiy texnika butligi uchun yarim oylik yoki bir oylik ijara miqdorida depozit so‘raydi. Shartnoma muddati tugagach, kvartira bus-butun topshirilganda depozit to‘liq qaytariladi.</p>
+          </details>
+
+          <details>
+            <summary>
+              <span>Kommunal to‘lovlar ijara narxiga kiradimi?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p>Odatda elektr energiyasi, sovuq va issiq suv, gaz hamda internet hisoblagich bo‘yicha ijarachi tomonidan alohida to‘lanadi. Boshqaruv kompaniyasi (TSJ) to‘lovlari esa egasi bilan kelishiladi.</p>
+          </details>
+
+          <details>
+            <summary>
+              <span>Uy hayvonlari bilan yashash mumkinmi?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p>Bu har bir mulk egasining shaxsiy roziligiga bog‘liq. Ko‘rishga yozilishdan oldin uy hayvoni borligini ma’lum qilsangiz, faqat bunga ruxsat beradigan variantlarni taklif qilamiz.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. KVARTIRA EGALARI UCHUN CTA -->
+    <section class="owner-cta" aria-label="Kvartira egalari uchun taklif">
+      <div class="container owner-cta-inner">
+        <div>
+          <h2>Kvartirangizni ijaraga bermoqchimisiz?</h2>
+          <p>Kvartirangizni bepul baholaymiz, suratga olamiz va uzoq muddatga ishonchli ijarachilarni topib shartnoma rasmiylashtiramiz.</p>
+        </div>
+        <a class="btn-primary" href="tel:+998712004488">Qo‘ng‘iroq qilish: +998 71 200 44 88</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="logo footer-logo" href="#">
+            <span class="logo-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+              </svg>
+            </span>
+            <span>Feruza Estate</span>
+          </a>
+          <p>Toshkent shahrida uzoq muddatli kvartira ijarasi bo‘yicha ko‘chmas mulk agentligi. Tekshirilgan obyektlar va shaffof shartnomalar.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Bo‘limlar</h3>
+          <ul>
+            <li><a href="#kvartiralar">Ijaraga kvartiralar</a></li>
+            <li><a href="#tumanlar">Tumanlar bo‘yicha</a></li>
+            <li><a href="#jarayon">Ijaraga olish jarayoni</a></li>
+            <li><a href="#savollar">Ko‘p so‘raladigan savollar</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Aloqa</h3>
+          <ul>
+            <li><a href="tel:+998712004488">+998 71 200 44 88</a></li>
+            <li><a href="mailto:info@feruzaestate.uz">info@feruzaestate.uz</a></li>
+            <li>Har kuni: 09:00 – 20:00</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Manzil</h3>
+          <p>Toshkent shahri, Mirobod tumani, Taras Shevchenko ko‘chasi, 24-uy, 3-ofis.</p>
+        </div>
       </div>
 
-      <section class="apartments-grid" id="apartments-list" aria-label="Ijara kvartiralari ro‘yxati"></section>
-    </main>
-
-    <dialog id="listing-dialog" aria-labelledby="listing-title">
-      <div class="dialog-content">
-        <div class="dialog-header">
-          <h2 id="listing-title">Yangi e’lon qo‘shish</h2>
-          <button class="dialog-close" type="button" data-close-dialog aria-label="Yopish">×</button>
-        </div>
-        <form class="listing-form" id="listing-form">
-          <label class="full-width">E’lon sarlavhasi
-            <input name="title" required maxlength="90" placeholder="Masalan: Yorug‘ 2 xonali kvartira">
-          </label>
-          <label>Tuman
-            <input name="district" list="district-suggestions" required maxlength="50" placeholder="Masalan: Chilonzor">
-            <datalist id="district-suggestions">
-              <option value="Chilonzor"></option>
-              <option value="Yunusobod"></option>
-              <option value="Mirzo Ulugbek"></option>
-              <option value="Mirobod"></option>
-              <option value="Olmazor"></option>
-              <option value="Sergeli"></option>
-              <option value="Yakkasaroy"></option>
-              <option value="Shayxontohur"></option>
-              <option value="Uchtepa"></option>
-              <option value="Yashnobod"></option>
-              <option value="Bektemir"></option>
-              <option value="Yangihayot"></option>
-            </datalist>
-          </label>
-          <label>Metro bekati
-            <input name="metro" required maxlength="50" placeholder="Masalan: Chilonzor">
-          </label>
-          <label>Xonalar soni
-            <input name="rooms" type="number" required min="1" max="10" value="2">
-          </label>
-          <label>Maydon (m²)
-            <input name="area" type="number" required min="10" max="1000" placeholder="60">
-          </label>
-          <label>Qavat (masalan, 4/9)
-            <input name="floor" required maxlength="12" placeholder="4/9">
-          </label>
-          <label>Narxi ($ / oyiga)
-            <input name="price" type="number" required min="1" max="100000" placeholder="450">
-          </label>
-          <label class="full-width">Manzil
-            <input name="address" required maxlength="120" placeholder="Ko‘cha, mavze yoki mo‘ljal">
-          </label>
-          <label>Telefon raqami
-            <input name="phone" type="tel" required minlength="9" maxlength="20" placeholder="+998 90 123 45 67">
-          </label>
-          <label>Rasm havolasi (ixtiyoriy)
-            <input name="image" type="url" placeholder="https://...">
-          </label>
-          <p class="form-message full-width" id="listing-message" aria-live="polite"></p>
-          <button class="primary-button full-width" type="submit">E’lonni joylash</button>
-        </form>
+      <div class="footer-bottom">
+        <span>© 2026 Feruza Estate. Barcha huquqlar himoyalangan.</span>
+        <span>Namunaviy ma’lumotlar asosida tayyorlangan.</span>
       </div>
-    </dialog>
+    </div>
+  </footer>
 
-    <dialog id="details-dialog" aria-label="Kvartira tafsilotlari">
-      <div class="dialog-content" id="details-content"></div>
-    </dialog>
-
-    <dialog id="auth-dialog" aria-labelledby="auth-title">
-      <div class="dialog-content">
-        <div class="dialog-header">
-          <h2 id="auth-title">Hisobingiz</h2>
-          <button class="dialog-close" type="button" data-close-dialog aria-label="Yopish">×</button>
+  <!-- BATAFSIL MA'LUMOT VA KO‘RISHGA YOZILISH MODALI -->
+  <dialog id="booking-dialog" aria-labelledby="booking-title">
+    <div class="modal-body">
+      <div class="modal-head">
+        <div>
+          <span class="modal-district-tag" id="modal-district-tag"></span>
+          <h3 id="booking-title">Kvartira tafsilotlari</h3>
+          <p class="section-sub modal-sub" id="booking-apt-label"></p>
         </div>
-        <div class="auth-tabs" role="tablist" aria-label="Hisob amallari">
-          <button class="active" type="button" id="login-tab" role="tab" aria-selected="true" data-auth-tab="login">Kirish</button>
-          <button type="button" id="register-tab" role="tab" aria-selected="false" data-auth-tab="register">Ro‘yxatdan o‘tish</button>
-        </div>
-        <form class="auth-form" id="login-form">
-          <label>Email
-            <input name="email" type="email" autocomplete="email" required placeholder="siz@example.com">
-          </label>
-          <label>Parol
-            <input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Kamida 8 ta belgi">
-          </label>
-          <button class="primary-button" type="submit">Kirish</button>
-        </form>
-        <form class="auth-form" id="register-form" hidden>
-          <label>Ism va familiya
-            <input name="name" autocomplete="name" required minlength="2" maxlength="80" placeholder="Ismingiz">
-          </label>
-          <label>Email
-            <input name="email" type="email" autocomplete="email" required placeholder="siz@example.com">
-          </label>
-          <label>Parol
-            <input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Kamida 8 ta belgi">
-          </label>
-          <label>Parolni tasdiqlang
-            <input name="confirm_password" type="password" autocomplete="new-password" minlength="8" required placeholder="Parolni qayta kiriting">
-          </label>
-          <button class="primary-button" type="submit">Ro‘yxatdan o‘tish</button>
-        </form>
-        <p class="auth-message" id="auth-message" aria-live="polite"></p>
+        <button class="close-btn" id="close-booking" type="button" aria-label="Oynani yopish">✕</button>
       </div>
-    </dialog>
-  </div>
+
+      <!-- 3 talik rasm galereyasi -->
+      <div class="modal-gallery" id="modal-gallery">
+        <div class="modal-main-photo">
+          <img id="modal-active-img" src="" alt="Kvartira ko‘rinishi">
+          <span class="photo-caption" id="modal-photo-caption">Mehmonxona</span>
+        </div>
+        <div class="modal-thumbs" id="modal-thumbs"></div>
+      </div>
+
+      <!-- To‘liq texnik ma’lumotlar va tavsif -->
+      <div class="modal-details-box" id="modal-details-box"></div>
+
+      <form class="modal-form" id="booking-form">
+        <h4 class="modal-form-title">Ushbu kvartirani ko‘rishga yozilish</h4>
+        <div class="modal-form-grid">
+          <div class="field">
+            <label for="visitor-name">Ismingiz</label>
+            <input id="visitor-name" type="text" required placeholder="Masalan, Sardor">
+          </div>
+          <div class="field">
+            <label for="visitor-phone">Telefon raqamingiz</label>
+            <input id="visitor-phone" type="tel" required placeholder="+998 90 123 45 67">
+          </div>
+        </div>
+        <div class="field">
+          <label for="visit-time">Qulay vaqt</label>
+          <select id="visit-time">
+            <option value="Bugun, 18:00 dan keyin">Bugun, 18:00 dan keyin</option>
+            <option value="Ertaga, kunduzi (11:00–16:00)">Ertaga, kunduzi (11:00–16:00)</option>
+            <option value="Dam olish kunlari">Dam olish kunlari</option>
+          </select>
+        </div>
+        <button class="btn-primary" type="submit">Ko‘rishga yozilish (bepul)</button>
+        <p class="modal-status" id="booking-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+
 </body>
 </html>
