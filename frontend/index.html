@@ -1,65 +1,226 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ijara Kvartiralar — Toshkent</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#153d4f">
+  <title>UyTop — Toshkent ijara kvartiralari</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
+  <div class="app variant-classic" id="app">
+    <header class="hero">
+      <nav class="nav shell" aria-label="Asosiy navigatsiya">
+        <button class="brand" id="home-button" type="button" aria-label="Barcha e'lonlar">
+          <span class="brand-mark">U</span><span>UyTop</span>
+        </button>
 
-    <header class="site-header">
-        <h1>Ijara Kvartiralar</h1>
-        <p>Toshkent metropoliteni bekatlari yaqinidagi xonadonlar</p>
+        <div class="variant-picker" aria-label="Dizayn variantini tanlang">
+          <button class="active" type="button" data-variant="classic" aria-label="Ko‘k dizayn">
+            <span class="swatch swatch-classic"></span>
+          </button>
+          <button type="button" data-variant="warm" aria-label="Yashil dizayn">
+            <span class="swatch swatch-warm"></span>
+          </button>
+          <button type="button" data-variant="dark" aria-label="To‘q ko‘k dizayn">
+            <span class="swatch swatch-dark"></span>
+          </button>
+        </div>
+
+        <div class="nav-actions">
+          <button class="nav-action" id="favorites-toggle" type="button" aria-pressed="false">
+            ♡ Sevimlilar <span id="favorites-count">0</span>
+          </button>
+          <button class="nav-action" id="theme-toggle" type="button" aria-pressed="false">
+            ☾ Tungi rejim
+          </button>
+          <button class="nav-action" id="open-auth" type="button">Kirish / Ro‘yxat</button>
+          <button class="add-listing-button" id="open-listing" type="button">+ E’lon qo‘shish</button>
+
+          <div class="menu-wrap">
+            <button
+              class="menu-button"
+              id="menu-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="main-menu"
+              aria-label="Asosiy menyu"
+            >☰</button>
+            <div class="main-menu" id="main-menu" role="menu">
+              <button type="button" data-menu-action="home" role="menuitem">Bosh sahifa</button>
+              <button type="button" data-menu-action="favorites" role="menuitem">Sevimlilar</button>
+              <button type="button" data-menu-action="listing" role="menuitem">E’lon qo‘shish</button>
+              <button type="button" data-menu-action="auth" role="menuitem" id="menu-auth">Kirish / Ro‘yxatdan o‘tish</button>
+            </div>
+          </div>
+
+          <a class="phone-link" href="tel:+998901234567">
+            <span>Biz bilan bog‘laning</span><strong>+998 90 123 45 67</strong>
+          </a>
+        </div>
+      </nav>
+
+      <div class="hero-content shell">
+        <p class="eyebrow">Toshkentdagi eng qulay uylar</p>
+        <h1>O‘z uyingizni bugun toping</h1>
+        <p class="hero-copy">Metroga yaqin, tekshirilgan va ishonchli kvartiralar to‘plami.</p>
+        <form class="search-box" id="search-form" role="search">
+          <label for="search-input">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Tuman, metro yoki manzilni yozing"
+              aria-label="E'lonlardan qidirish"
+            >
+          </label>
+          <button id="search-button" type="submit">Qidirish</button>
+        </form>
+      </div>
     </header>
 
-    <section class="filters-panel" aria-label="Qidiruv va filtrlar">
-        <input
-            type="text"
-            id="search-input"
-            placeholder="Metro, tuman yoki manzil bo'yicha qidirish..."
-        >
-
-        <select id="metro-select" aria-label="Metro bekatini tanlang">
-            <option value="all">Barcha metro bekatlari</option>
+    <main class="shell" id="apartments">
+      <div class="filter-row">
+        <div class="districts" id="district-filters" aria-label="Tuman bo‘yicha filtrlash"></div>
+        <select id="rooms-filter" aria-label="Xonalar sonini tanlang">
+          <option value="all">Barcha xonalar</option>
+          <option value="1">1 xonali</option>
+          <option value="2">2 xonali</option>
+          <option value="3">3 xonali</option>
+          <option value="4">4 xonali</option>
         </select>
+      </div>
 
-        <select id="rooms-select" aria-label="Xonalar soni">
-            <option value="all">Barcha xonalar</option>
-            <option value="1">1 xonali</option>
-            <option value="2">2 xonali</option>
-            <option value="3">3 xonali</option>
-        </select>
+      <div class="advanced-filters" aria-label="Qo‘shimcha filtrlar">
+        <label for="min-price">Min. narx ($)
+          <input id="min-price" type="number" min="0" placeholder="0">
+        </label>
+        <label for="max-price">Maks. narx ($)
+          <input id="max-price" type="number" min="0" placeholder="Istalgan">
+        </label>
+        <label for="sort-order">Saralash
+          <select id="sort-order">
+            <option value="recommended">Tavsiya etilgan</option>
+            <option value="price-low">Arzonidan boshlab</option>
+            <option value="price-high">Qimmatidan boshlab</option>
+          </select>
+        </label>
+        <span class="result-status" id="result-status" aria-live="polite"></span>
+      </div>
 
-        <button type="button" id="reset-btn">Tozalash</button>
-    </section>
+      <div class="section-heading">
+        <div>
+          <p>Bugungi takliflar</p>
+          <h2>Ijara kvartiralari</h2>
+        </div>
+        <span id="results-count" aria-live="polite"></span>
+      </div>
 
-    <main>
-        <p id="status-text">Xonadonlar yuklanmoqda...</p>
-        <section id="apartments-list" class="apartments-grid"></section>
-
-        <section class="add-section">
-            <h2>Yangi e'lon qo'shish</h2>
-            <form id="apartment-form">
-                <input type="text" name="title" placeholder="Sarlavha (masalan: 2 xonali kvartira)" required>
-
-                <select name="metro" id="form-metro-select" required></select>
-
-                <input type="text" name="district" placeholder="Tuman (masalan: Chilonzor)" required>
-                <input type="number" name="price" placeholder="Narxi (\$ / oyiga)" min="50" required>
-                <input type="number" name="rooms" placeholder="Xonalar soni (1-4)" min="1" max="10" required>
-                <input type="number" name="area" placeholder="Maydoni (m²)" min="15" required>
-                <input type="text" name="floor" placeholder="Qavat (masalan: 4/9)" required>
-                <input type="text" name="address" placeholder="Manzil va mo'ljal" required>
-                <input type="text" name="phone" placeholder="Telefon (+998901234567)" required>
-                <input type="url" name="image_url" placeholder="Rasm havolasi (ixtiyoriy)">
-
-                <button type="submit" class="submit-btn">E'lonni joylash</button>
-            </form>
-            <p id="form-message"></p>
-        </section>
+      <section class="apartments-grid" id="apartments-list" aria-label="Ijara kvartiralari ro‘yxati"></section>
     </main>
 
-    <script src="app.js"></script>
+    <dialog id="listing-dialog" aria-labelledby="listing-title">
+      <div class="dialog-content">
+        <div class="dialog-header">
+          <h2 id="listing-title">Yangi e’lon qo‘shish</h2>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Yopish">×</button>
+        </div>
+        <form class="listing-form" id="listing-form">
+          <label class="full-width">E’lon sarlavhasi
+            <input name="title" required maxlength="90" placeholder="Masalan: Yorug‘ 2 xonali kvartira">
+          </label>
+          <label>Tuman
+            <input name="district" list="district-suggestions" required maxlength="50" placeholder="Masalan: Chilonzor">
+            <datalist id="district-suggestions">
+              <option value="Chilonzor"></option>
+              <option value="Yunusobod"></option>
+              <option value="Mirzo Ulugbek"></option>
+              <option value="Mirobod"></option>
+              <option value="Olmazor"></option>
+              <option value="Sergeli"></option>
+              <option value="Yakkasaroy"></option>
+              <option value="Shayxontohur"></option>
+              <option value="Uchtepa"></option>
+              <option value="Yashnobod"></option>
+              <option value="Bektemir"></option>
+              <option value="Yangihayot"></option>
+            </datalist>
+          </label>
+          <label>Metro bekati
+            <input name="metro" required maxlength="50" placeholder="Masalan: Chilonzor">
+          </label>
+          <label>Xonalar soni
+            <input name="rooms" type="number" required min="1" max="10" value="2">
+          </label>
+          <label>Maydon (m²)
+            <input name="area" type="number" required min="10" max="1000" placeholder="60">
+          </label>
+          <label>Qavat (masalan, 4/9)
+            <input name="floor" required maxlength="12" placeholder="4/9">
+          </label>
+          <label>Narxi ($ / oyiga)
+            <input name="price" type="number" required min="1" max="100000" placeholder="450">
+          </label>
+          <label class="full-width">Manzil
+            <input name="address" required maxlength="120" placeholder="Ko‘cha, mavze yoki mo‘ljal">
+          </label>
+          <label>Telefon raqami
+            <input name="phone" type="tel" required minlength="9" maxlength="20" placeholder="+998 90 123 45 67">
+          </label>
+          <label>Rasm havolasi (ixtiyoriy)
+            <input name="image" type="url" placeholder="https://...">
+          </label>
+          <p class="form-message full-width" id="listing-message" aria-live="polite"></p>
+          <button class="primary-button full-width" type="submit">E’lonni joylash</button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="details-dialog" aria-label="Kvartira tafsilotlari">
+      <div class="dialog-content" id="details-content"></div>
+    </dialog>
+
+    <dialog id="auth-dialog" aria-labelledby="auth-title">
+      <div class="dialog-content">
+        <div class="dialog-header">
+          <h2 id="auth-title">Hisobingiz</h2>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Yopish">×</button>
+        </div>
+        <div class="auth-tabs" role="tablist" aria-label="Hisob amallari">
+          <button class="active" type="button" id="login-tab" role="tab" aria-selected="true" data-auth-tab="login">Kirish</button>
+          <button type="button" id="register-tab" role="tab" aria-selected="false" data-auth-tab="register">Ro‘yxatdan o‘tish</button>
+        </div>
+        <form class="auth-form" id="login-form">
+          <label>Email
+            <input name="email" type="email" autocomplete="email" required placeholder="siz@example.com">
+          </label>
+          <label>Parol
+            <input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Kamida 8 ta belgi">
+          </label>
+          <button class="primary-button" type="submit">Kirish</button>
+        </form>
+        <form class="auth-form" id="register-form" hidden>
+          <label>Ism va familiya
+            <input name="name" autocomplete="name" required minlength="2" maxlength="80" placeholder="Ismingiz">
+          </label>
+          <label>Email
+            <input name="email" type="email" autocomplete="email" required placeholder="siz@example.com">
+          </label>
+          <label>Parol
+            <input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Kamida 8 ta belgi">
+          </label>
+          <label>Parolni tasdiqlang
+            <input name="confirm_password" type="password" autocomplete="new-password" minlength="8" required placeholder="Parolni qayta kiriting">
+          </label>
+          <button class="primary-button" type="submit">Ro‘yxatdan o‘tish</button>
+        </form>
+        <p class="auth-message" id="auth-message" aria-live="polite"></p>
+      </div>
+    </dialog>
+  </div>
 </body>
 </html>
