@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirish — Ijara Kvartiralar</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .hero {
+      max-width: 520px;
+      margin: 70px auto 30px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .login-card {
+      display: none;
+      max-width: 400px;
+      margin: 24px auto;
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .login-card.open { display: block; }
+
+    .login-card h2 {
+      margin: 0 0 16px;
+      font-size: 20px;
+    }
+
+    .login-card input {
+      width: 100%;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .login-card button[type="submit"] {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .login-card button[type="submit"]:hover { background: var(--accent-hover); }
+
+    #msg {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Ijara Toshkent</div>
+    <div class="nav-actions">
+      <a class="btn-ghost" href="../index.html">Bosh sahifa</a>
+      <button class="btn-primary" id="openLoginBtn" type="button">Kirish</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Admin va boshqaruv kirishi</h1>
+    <p>Sahifa ochilganda ortiqcha oyna chiqmaydi — kirish uchun yuqoridagi <strong>Kirish</strong> tugmasini bosing.</p>
+  </section>
+
+  <div class="login-card open" id="loginCard">
+    <h2>Tizimga kirish</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Login (admin)" required />
+      <input type="password" id="password" placeholder="Parol (12345)" required />
+      <button type="submit">Kirish</button>
+    </form>
+    <p id="msg"></p>
+  </div>
+  <script>
+    const loginCard = document.getElementById("loginCard");
+    const openLoginBtn = document.getElementById("openLoginBtn");
+
+    openLoginBtn.addEventListener("click", () => {
+      loginCard.classList.toggle("open");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      const msg = document.getElementById("msg");
+
+      if (user === "admin" && pass === "12345") {
+        localStorage.setItem("isAdminLoggedIn", "true");
+        localStorage.setItem("adminUser", user);
+        msg.style.color = "#4ade80";
+        msg.textContent = "Muvaffaqiyatli kirdingiz! Admin panelga o‘tilmoqda...";
+        setTimeout(() => {
+          window.location.href = "./admin.html";
+        }, 500);
+      } else {
+        msg.style.color = "#f87171";
+        msg.textContent = "Login yoki parol noto‘g‘ri! (admin / 12345)";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,226 +1,836 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#153d4f">
-  <title>UyTop — Toshkent ijara kvartiralari</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fusion4 | Ijara va Ko'chmas Mulk Platformasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAFAFA;
+            color: #111827;
+        }
+        .hero-gradient {
+            background: linear-gradient(125deg, #D8E6E7 0%, #EFECE6 50%, #F5DFC8 100%);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+        }
+        @keyframes modalPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .modal-animate {
+            animation: modalPop 0.25s ease-out forwards;
+        }
+    </style>
 </head>
-<body>
-  <div class="app variant-classic" id="app">
-    <header class="hero">
-      <nav class="nav shell" aria-label="Asosiy navigatsiya">
-        <button class="brand" id="home-button" type="button" aria-label="Barcha e'lonlar">
-          <span class="brand-mark">U</span><span>UyTop</span>
-        </button>
+<body class="antialiased">
 
-        <div class="variant-picker" aria-label="Dizayn variantini tanlang">
-          <button class="active" type="button" data-variant="classic" aria-label="Ko‘k dizayn">
-            <span class="swatch swatch-classic"></span>
-          </button>
-          <button type="button" data-variant="warm" aria-label="Yashil dizayn">
-            <span class="swatch swatch-warm"></span>
-          </button>
-          <button type="button" data-variant="dark" aria-label="To‘q ko‘k dizayn">
-            <span class="swatch swatch-dark"></span>
-          </button>
-        </div>
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5">
+                <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md shadow-indigo-200">
+                    F4
+                </div>
+                <div>
+                    <span class="font-extrabold text-xl tracking-tight text-gray-900">Fusion4</span>
+                    <span class="block text-[10px] font-semibold uppercase tracking-widest text-indigo-600 -mt-1">Real Estate</span>
+                </div>
+            </a>
 
-        <div class="nav-actions">
-          <button class="nav-action" id="favorites-toggle" type="button" aria-pressed="false">
-            ♡ Sevimlilar <span id="favorites-count">0</span>
-          </button>
-          <button class="nav-action" id="theme-toggle" type="button" aria-pressed="false">
-            ☾ Tungi rejim
-          </button>
-          <button class="nav-action" id="open-auth" type="button">Kirish / Ro‘yxat</button>
-          <button class="add-listing-button" id="open-listing" type="button">+ E’lon qo‘shish</button>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+                <a href="#properties" class="text-indigo-600 font-semibold">Ijara (Rent)</a>
+                <a href="#properties" class="hover:text-gray-900 transition">Sotib olish</a>
+                <a href="#categories" class="hover:text-gray-900 transition">Kategoriyalar</a>
+                <a href="#agents" class="hover:text-gray-900 transition">Agentlar</a>
+                <a href="#footer" class="hover:text-gray-900 transition">Biz haqimizda</a>
+            </nav>
 
-          <div class="menu-wrap">
-            <button
-              class="menu-button"
-              id="menu-button"
-              type="button"
-              aria-expanded="false"
-              aria-controls="main-menu"
-              aria-label="Asosiy menyu"
-            >☰</button>
-            <div class="main-menu" id="main-menu" role="menu">
-              <button type="button" data-menu-action="home" role="menuitem">Bosh sahifa</button>
-              <button type="button" data-menu-action="favorites" role="menuitem">Sevimlilar</button>
-              <button type="button" data-menu-action="listing" role="menuitem">E’lon qo‘shish</button>
-              <button type="button" data-menu-action="auth" role="menuitem" id="menu-auth">Kirish / Ro‘yxatdan o‘tish</button>
+            <div class="flex items-center gap-3">
+                <button onclick="filterFavorites()" id="fav-filter-btn" class="relative p-2.5 text-gray-600 hover:text-rose-500 hover:bg-rose-50 rounded-full transition" title="Saqlangan uylar">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                    <span id="fav-count" class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+                </button>
+                <button onclick="openModal('addModal')" class="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-gray-700 hover:text-indigo-600 px-3 py-2 transition">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i> E'lon qo'shish
+                </button>
+                <button onclick="openModal('authModal')" class="bg-gray-900 hover:bg-gray-800 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition shadow-sm">
+                    Kirish
+                </button>
             </div>
-          </div>
-
-          <a class="phone-link" href="tel:+998901234567">
-            <span>Biz bilan bog‘laning</span><strong>+998 90 123 45 67</strong>
-          </a>
         </div>
-      </nav>
-
-      <div class="hero-content shell">
-        <p class="eyebrow">Toshkentdagi eng qulay uylar</p>
-        <h1>O‘z uyingizni bugun toping</h1>
-        <p class="hero-copy">Metroga yaqin, tekshirilgan va ishonchli kvartiralar to‘plami.</p>
-        <form class="search-box" id="search-form" role="search">
-          <label for="search-input">
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="m20 20-4-4"></path>
-            </svg>
-            <input
-              id="search-input"
-              type="search"
-              placeholder="Tuman, metro yoki manzilni yozing"
-              aria-label="E'lonlardan qidirish"
-            >
-          </label>
-          <button id="search-button" type="submit">Qidirish</button>
-        </form>
-      </div>
     </header>
 
-    <main class="shell" id="apartments">
-      <div class="filter-row">
-        <div class="districts" id="district-filters" aria-label="Tuman bo‘yicha filtrlash"></div>
-        <select id="rooms-filter" aria-label="Xonalar sonini tanlang">
-          <option value="all">Barcha xonalar</option>
-          <option value="1">1 xonali</option>
-          <option value="2">2 xonali</option>
-          <option value="3">3 xonali</option>
-          <option value="4">4 xonali</option>
-        </select>
-      </div>
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
+        <div class="hero-gradient rounded-[2rem] p-8 md:p-14 relative overflow-hidden shadow-sm border border-white">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 z-10">
+                    <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-xs font-semibold text-gray-800 mb-6 shadow-sm">
+                        <span class="text-amber-500">★</span> 15,000+ oilalar ishonchi
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-[1.12] tracking-tight mb-5">
+                        Orzuingizdagi <br>
+                        <span class="text-indigo-600">Yangi Uyni</span> Toping
+                    </h1>
+                    <p class="text-gray-600 text-base sm:text-lg max-w-xl mb-8 leading-relaxed">
+                        Tekshirilgan ijara kvartiralarini osongina ko'rib chiqing, professional agentlar bilan bog'laning va o'zingizga mos shinam makonni toping.
+                    </p>
 
-      <div class="advanced-filters" aria-label="Qo‘shimcha filtrlar">
-        <label for="min-price">Min. narx ($)
-          <input id="min-price" type="number" min="0" placeholder="0">
-        </label>
-        <label for="max-price">Maks. narx ($)
-          <input id="max-price" type="number" min="0" placeholder="Istalgan">
-        </label>
-        <label for="sort-order">Saralash
-          <select id="sort-order">
-            <option value="recommended">Tavsiya etilgan</option>
-            <option value="price-low">Arzonidan boshlab</option>
-            <option value="price-high">Qimmatidan boshlab</option>
-          </select>
-        </label>
-        <span class="result-status" id="result-status" aria-live="polite"></span>
-      </div>
+                    <div class="inline-flex bg-white/70 backdrop-blur-md p-1.5 rounded-2xl mb-3 gap-1">
+                        <button onclick="setListingType('rent')" id="tab-rent" class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition">Ijara (Rent)</button>
+                        <button onclick="setListingType('buy')" id="tab-buy" class="px-5 py-2 rounded-xl text-sm font-semibold text-gray-700 hover:bg-white/60 transition">Sotib olish</button>
+                        <button onclick="setListingType('commercial')" id="tab-commercial" class="px-5 py-2 rounded-xl text-sm font-semibold text-gray-700 hover:bg-white/60 transition">Tijorat</button>
+                    </div>
 
-      <div class="section-heading">
-        <div>
-          <p>Bugungi takliflar</p>
-          <h2>Ijara kvartiralari</h2>
+                    <div class="bg-white p-3 rounded-2xl sm:rounded-full shadow-xl shadow-gray-900/5 border border-gray-100 grid grid-cols-1 sm:grid-cols-4 gap-3 items-center">
+                        <div class="px-4 py-1 border-b sm:border-b-0 sm:border-r border-gray-100">
+                            <label class="block text-[11px] font-bold uppercase text-gray-400">Manzil</label>
+                            <input type="text" id="search-location" placeholder="Toshkent, Yunusobod..." class="w-full text-sm font-semibold text-gray-800 focus:outline-none bg-transparent">
+                        </div>
+                        <div class="px-4 py-1 border-b sm:border-b-0 sm:border-r border-gray-100">
+                            <label class="block text-[11px] font-bold uppercase text-gray-400">Uy turi</label>
+                            <select id="search-category" class="w-full text-sm font-semibold text-gray-800 focus:outline-none bg-transparent">
+                                <option value="All">Barcha turlar</option>
+                                <option value="Apartments">Kvartira</option>
+                                <option value="Villas">Hovli / Villa</option>
+                                <option value="Office">Ofis</option>
+                            </select>
+                        </div>
+                        <div class="px-4 py-1">
+                            <label class="block text-[11px] font-bold uppercase text-gray-400">Maksimal narx ($)</label>
+                            <input type="number" id="search-price" placeholder="Masalan: 1500" class="w-full text-sm font-semibold text-gray-800 focus:outline-none bg-transparent">
+                        </div>
+                        <button onclick="filterProperties()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3.5 px-6 rounded-xl sm:rounded-full flex items-center justify-center gap-2 transition shadow-md shadow-indigo-200">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                            <span>Qidirish</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/80">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Modern House" class="w-full h-[380px] object-cover">
+                    </div>
+                    <div class="hidden sm:block absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-gray-100 w-64">
+                        <span class="bg-indigo-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Top Taklif</span>
+                        <h4 class="font-bold text-gray-900 mt-2 text-sm">Skyper Pool Apartment</h4>
+                        <p class="text-xs text-gray-500 flex items-center gap-1 mt-0.5">
+                            <i data-lucide="map-pin" class="w-3 h-3 text-indigo-600"></i> Tashkent City
+                        </p>
+                        <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-gray-100">
+                            <span class="font-extrabold text-indigo-600 text-sm">$1,200 <span class="text-xs font-normal text-gray-400">/oy</span></span>
+                            <span class="text-xs font-semibold text-gray-700">3 xona • 130 m²</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <span id="results-count" aria-live="polite"></span>
-      </div>
 
-      <section class="apartments-grid" id="apartments-list" aria-label="Ijara kvartiralari ro‘yxati"></section>
-    </main>
-
-    <dialog id="listing-dialog" aria-labelledby="listing-title">
-      <div class="dialog-content">
-        <div class="dialog-header">
-          <h2 id="listing-title">Yangi e’lon qo‘shish</h2>
-          <button class="dialog-close" type="button" data-close-dialog aria-label="Yopish">×</button>
+        <!-- Statistika -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i data-lucide="users" class="w-5 h-5"></i></div>
+                <div><h4 class="font-extrabold text-gray-900">15,000+</h4><p class="text-xs text-gray-500">Mamnun mijozlar</p></div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+                <div><h4 class="font-extrabold text-gray-900">100%</h4><p class="text-xs text-gray-500">Tasdiqlangan uylar</p></div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i data-lucide="building-2" class="w-5 h-5"></i></div>
+                <div><h4 class="font-extrabold text-gray-900">2,000+</h4><p class="text-xs text-gray-500">Premium kvartiralar</p></div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center"><i data-lucide="badge-check" class="w-5 h-5"></i></div>
+                <div><h4 class="font-extrabold text-gray-900">Shaffof</h4><p class="text-xs text-gray-500">Xavfsiz shartnomalar</p></div>
+            </div>
         </div>
-        <form class="listing-form" id="listing-form">
-          <label class="full-width">E’lon sarlavhasi
-            <input name="title" required maxlength="90" placeholder="Masalan: Yorug‘ 2 xonali kvartira">
-          </label>
-          <label>Tuman
-            <input name="district" list="district-suggestions" required maxlength="50" placeholder="Masalan: Chilonzor">
-            <datalist id="district-suggestions">
-              <option value="Chilonzor"></option>
-              <option value="Yunusobod"></option>
-              <option value="Mirzo Ulugbek"></option>
-              <option value="Mirobod"></option>
-              <option value="Olmazor"></option>
-              <option value="Sergeli"></option>
-              <option value="Yakkasaroy"></option>
-              <option value="Shayxontohur"></option>
-              <option value="Uchtepa"></option>
-              <option value="Yashnobod"></option>
-              <option value="Bektemir"></option>
-              <option value="Yangihayot"></option>
-            </datalist>
-          </label>
-          <label>Metro bekati
-            <input name="metro" required maxlength="50" placeholder="Masalan: Chilonzor">
-          </label>
-          <label>Xonalar soni
-            <input name="rooms" type="number" required min="1" max="10" value="2">
-          </label>
-          <label>Maydon (m²)
-            <input name="area" type="number" required min="10" max="1000" placeholder="60">
-          </label>
-          <label>Qavat (masalan, 4/9)
-            <input name="floor" required maxlength="12" placeholder="4/9">
-          </label>
-          <label>Narxi ($ / oyiga)
-            <input name="price" type="number" required min="1" max="100000" placeholder="450">
-          </label>
-          <label class="full-width">Manzil
-            <input name="address" required maxlength="120" placeholder="Ko‘cha, mavze yoki mo‘ljal">
-          </label>
-          <label>Telefon raqami
-            <input name="phone" type="tel" required minlength="9" maxlength="20" placeholder="+998 90 123 45 67">
-          </label>
-          <label>Rasm havolasi (ixtiyoriy)
-            <input name="image" type="url" placeholder="https://...">
-          </label>
-          <p class="form-message full-width" id="listing-message" aria-live="polite"></p>
-          <button class="primary-button full-width" type="submit">E’lonni joylash</button>
-        </form>
-      </div>
-    </dialog>
+    </section>
 
-    <dialog id="details-dialog" aria-label="Kvartira tafsilotlari">
-      <div class="dialog-content" id="details-content"></div>
-    </dialog>
+    <!-- Kategoriyalar bo'yicha ko'rish -->
+    <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex items-end justify-between mb-8">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Kategoriyalar bo'yicha <span class="text-indigo-600">ko'rish</span></h2>
+                <p class="text-sm text-gray-500 mt-1">O'zingizga mos ko'chmas mulk turini tanlang</p>
+            </div>
+            <button onclick="resetFilters()" class="text-sm font-semibold text-indigo-600 hover:underline flex items-center gap-1">
+                Barchasini ko'rish <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
 
-    <dialog id="auth-dialog" aria-labelledby="auth-title">
-      <div class="dialog-content">
-        <div class="dialog-header">
-          <h2 id="auth-title">Hisobingiz</h2>
-          <button class="dialog-close" type="button" data-close-dialog aria-label="Yopish">×</button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div onclick="quickCategory('Apartments')" class="cursor-pointer bg-white p-4 rounded-2xl border border-gray-100 card-hover">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg"><i data-lucide="building" class="w-5 h-5"></i></div>
+                        <div><h3 class="font-bold text-gray-900 text-sm">Kvartiralar</h3><p class="text-xs text-gray-400">1,240 ta e'lon</p></div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-400"></i>
+                </div>
+                <div class="relative overflow-hidden rounded-xl h-36 bg-gray-100">
+                    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80" alt="Kvartiralar" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                </div>
+            </div>
+
+            <div onclick="quickCategory('Villas')" class="cursor-pointer bg-white p-4 rounded-2xl border border-gray-100 card-hover">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg"><i data-lucide="home" class="w-5 h-5"></i></div>
+                        <div><h3 class="font-bold text-gray-900 text-sm">Hovli va Villalar</h3><p class="text-xs text-gray-400">430 ta e'lon</p></div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-400"></i>
+                </div>
+                <div class="relative overflow-hidden rounded-xl h-36 bg-gray-100">
+                    <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=600&q=80" alt="Hovli va Villalar" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                </div>
+            </div>
+
+            <div onclick="quickCategory('Commercial')" class="cursor-pointer bg-white p-4 rounded-2xl border border-gray-100 card-hover">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg"><i data-lucide="store" class="w-5 h-5"></i></div>
+                        <div><h3 class="font-bold text-gray-900 text-sm">Tijorat binolari</h3><p class="text-xs text-gray-400">320 ta e'lon</p></div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-400"></i>
+                </div>
+                <div class="relative overflow-hidden rounded-xl h-36 bg-gray-100">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Tijorat binolari" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                </div>
+            </div>
+
+            <div onclick="quickCategory('Office')" class="cursor-pointer bg-white p-4 rounded-2xl border border-gray-100 card-hover">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg"><i data-lucide="briefcase" class="w-5 h-5"></i></div>
+                        <div><h3 class="font-bold text-gray-900 text-sm">Ofis maydonlari</h3><p class="text-xs text-gray-400">180 ta e'lon</p></div>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-400"></i>
+                </div>
+                <div class="relative overflow-hidden rounded-xl h-36 bg-gray-100">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="Ofis maydonlari" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                </div>
+            </div>
         </div>
-        <div class="auth-tabs" role="tablist" aria-label="Hisob amallari">
-          <button class="active" type="button" id="login-tab" role="tab" aria-selected="true" data-auth-tab="login">Kirish</button>
-          <button type="button" id="register-tab" role="tab" aria-selected="false" data-auth-tab="register">Ro‘yxatdan o‘tish</button>
+    </section>
+
+    <!-- TAVSIYA ETILGAN UYLAR (PROPERTIES GRID) -->
+    <section id="properties" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Tavsiya etilgan <span class="text-indigo-600">uylar</span></h2>
+                <p id="results-count" class="text-sm text-gray-500 mt-1">Barcha tekshirilgan ijara va sotuv e'lonlari</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="resetFilters()" class="px-4 py-2 text-xs font-semibold bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition">
+                    Filterni tozalash
+                </button>
+                <button onclick="openModal('addModal')" class="px-4 py-2 text-xs font-semibold bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition">
+                    + Yangi e'lon qo'shish
+                </button>
+            </div>
         </div>
-        <form class="auth-form" id="login-form">
-          <label>Email
-            <input name="email" type="email" autocomplete="email" required placeholder="siz@example.com">
-          </label>
-          <label>Parol
-            <input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Kamida 8 ta belgi">
-          </label>
-          <button class="primary-button" type="submit">Kirish</button>
-        </form>
-        <form class="auth-form" id="register-form" hidden>
-          <label>Ism va familiya
-            <input name="name" autocomplete="name" required minlength="2" maxlength="80" placeholder="Ismingiz">
-          </label>
-          <label>Email
-            <input name="email" type="email" autocomplete="email" required placeholder="siz@example.com">
-          </label>
-          <label>Parol
-            <input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Kamida 8 ta belgi">
-          </label>
-          <label>Parolni tasdiqlang
-            <input name="confirm_password" type="password" autocomplete="new-password" minlength="8" required placeholder="Parolni qayta kiriting">
-          </label>
-          <button class="primary-button" type="submit">Ro‘yxatdan o‘tish</button>
-        </form>
-        <p class="auth-message" id="auth-message" aria-live="polite"></p>
-      </div>
-    </dialog>
-  </div>
+
+        <!-- Kvartira kartalari shu yerga chiziladi -->
+        <div id="properties-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- Agentlar bo'limi -->
+    <section id="agents" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="mb-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900">Ekspert <span class="text-indigo-600">Agentlarimiz</span></h2>
+            <p class="text-sm text-gray-500 mt-1">Sizga eng yaxshi uyni topishda yordam beruvchi mutaxassislar</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 text-center card-hover">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" class="w-20 h-20 rounded-full mx-auto object-cover border-4 border-indigo-50">
+                <h4 class="font-bold text-gray-900 mt-4">Malika Rustamova</h4>
+                <p class="text-xs text-gray-500">Katta ko'chmas mulk maslahatchisi</p>
+                <div class="text-amber-500 text-xs font-bold mt-2">★★★★★ 4.9</div>
+                <div class="flex justify-center gap-2 mt-4">
+                    <a href="tel:+998901234567" class="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl hover:bg-indigo-600 hover:text-white transition"><i data-lucide="phone" class="w-4 h-4"></i></a>
+                    <button onclick="showToast('Malika Rustamovaga xabar yuborildi!')" class="p-2.5 bg-gray-50 text-gray-600 rounded-xl hover:bg-gray-900 hover:text-white transition"><i data-lucide="mail" class="w-4 h-4"></i></button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 text-center card-hover">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" class="w-20 h-20 rounded-full mx-auto object-cover border-4 border-indigo-50">
+                <h4 class="font-bold text-gray-900 mt-4">Azizbek Karimov</h4>
+                <p class="text-xs text-gray-500">Ijara bo'limi rahbari</p>
+                <div class="text-amber-500 text-xs font-bold mt-2">★★★★★ 4.8</div>
+                <div class="flex justify-center gap-2 mt-4">
+                    <a href="tel:+998901234567" class="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl hover:bg-indigo-600 hover:text-white transition"><i data-lucide="phone" class="w-4 h-4"></i></a>
+                    <button onclick="showToast('Azizbek Karimovga xabar yuborildi!')" class="p-2.5 bg-gray-50 text-gray-600 rounded-xl hover:bg-gray-900 hover:text-white transition"><i data-lucide="mail" class="w-4 h-4"></i></button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 text-center card-hover">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80" class="w-20 h-20 rounded-full mx-auto object-cover border-4 border-indigo-50">
+                <h4 class="font-bold text-gray-900 mt-4">Nilufar Qodirova</h4>
+                <p class="text-xs text-gray-500">Premium kvartiralar eksperti</p>
+                <div class="text-amber-500 text-xs font-bold mt-2">★★★★★ 4.9</div>
+                <div class="flex justify-center gap-2 mt-4">
+                    <a href="tel:+998901234567" class="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl hover:bg-indigo-600 hover:text-white transition"><i data-lucide="phone" class="w-4 h-4"></i></a>
+                    <button onclick="showToast('Nilufar Qodirovaga xabar yuborildi!')" class="p-2.5 bg-gray-50 text-gray-600 rounded-xl hover:bg-gray-900 hover:text-white transition"><i data-lucide="mail" class="w-4 h-4"></i></button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 text-center card-hover">
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80" class="w-20 h-20 rounded-full mx-auto object-cover border-4 border-indigo-50">
+                <h4 class="font-bold text-gray-900 mt-4">Sardor Toshmatov</h4>
+                <p class="text-xs text-gray-500">Tijorat ko'chmas mulki mutaxassisi</p>
+                <div class="text-amber-500 text-xs font-bold mt-2">★★★★★ 4.7</div>
+                <div class="flex justify-center gap-2 mt-4">
+                    <a href="tel:+998901234567" class="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl hover:bg-indigo-600 hover:text-white transition"><i data-lucide="phone" class="w-4 h-4"></i></a>
+                    <button onclick="showToast('Sardor Toshmatovga xabar yuborildi!')" class="p-2.5 bg-gray-50 text-gray-600 rounded-xl hover:bg-gray-900 hover:text-white transition"><i data-lucide="mail" class="w-4 h-4"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-[#0B1120] text-gray-300 pt-16 pb-10 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
+                <div>
+                    <div class="flex items-center gap-2.5 text-white mb-4">
+                        <div class="w-9 h-9 bg-indigo-600 rounded-lg flex items-center justify-center font-bold">F4</div>
+                        <span class="font-extrabold text-xl">Fusion4</span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        O'zbekistondagi eng ishonchli ijara kvartiralari va ko'chmas mulk platformasi. Orzuingizdagi uyni biz bilan toping.
+                    </p>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-4 text-sm">Tezkor havolalar</h5>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#properties" class="hover:text-white transition">Kvartira ijarasi</a></li>
+                        <li><a href="#properties" class="hover:text-white transition">Uy sotib olish</a></li>
+                        <li><a href="#categories" class="hover:text-white transition">Tijorat binolari</a></li>
+                        <li><a href="#agents" class="hover:text-white transition">Agentlar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-4 text-sm">Kompaniya</h5>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Fusion4 haqida</a></li>
+                        <li><a href="#" class="hover:text-white transition">Xavfsizlik qoidalari</a></li>
+                        <li><a href="#" class="hover:text-white transition">Foydalanish shartlari</a></li>
+                        <li><a href="#" class="hover:text-white transition">Yordam markazi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-4 text-sm">Bog'lanish</h5>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-indigo-500"></i> +998 (90) 123-45-67</li>
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-indigo-500"></i> info@fusion4.uz</li>
+                        <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-indigo-500"></i> Toshkent sh., Amir Temur ko'chasi</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 text-center text-xs text-gray-500">
+                &copy; 2026 Fusion4 Group. Barcha huquqlar himoyalangan.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Yangi e'lon qo'shish Modal oynasi -->
+    <div id="addModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl modal-animate">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-extrabold text-gray-900">Yangi kvartira qo'shish</h3>
+                <button onclick="closeModal('addModal')" class="text-gray-400 hover:text-gray-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="addNewProperty(event)" class="space-y-3">
+                <input type="text" id="new-title" required placeholder="Sarlavha (Masalan: Zamonaviy 2 xonali kvartira)" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+                <input type="text" id="new-location" required placeholder="Manzil (Masalan: Chilonzor 5-kvartal)" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                    <select id="new-type" class="px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+                        <option value="rent">Ijara (Rent)</option>
+                        <option value="buy">Sotuv (Buy)</option>
+                    </select>
+                    <select id="new-category" class="px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+                        <option value="Apartments">Kvartira</option>
+                        <option value="Villas">Villa</option>
+                        <option value="Office">Ofis</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <input type="number" id="new-price" required placeholder="Narxi ($)" class="px-3 py-2.5 rounded-xl border border-gray-200 text-sm">
+                    <input type="number" id="new-beds" required placeholder="Xonalar" class="px-3 py-2.5 rounded-xl border border-gray-200 text-sm">
+                    <input type="number" id="new-area" required placeholder="Maydon (m²)" class="px-3 py-2.5 rounded-xl border border-gray-200 text-sm">
+                </div>
+                <textarea id="new-desc" rows="2" placeholder="Qo'shimcha ma'lumotlar..." class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm"></textarea>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl text-sm transition mt-2">
+                    E'lonni joylash
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Kvartira batafsil ma'lumotlari Modal oynasi -->
+    <div id="detailModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl modal-animate">
+            <div class="relative h-64 sm:h-72">
+                <img id="detail-img" src="" class="w-full h-full object-cover">
+                <button onclick="closeModal('detailModal')" class="absolute top-4 right-4 w-9 h-9 bg-white/90 rounded-full flex items-center justify-center text-gray-800 hover:bg-white shadow-md">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <span id="detail-badge" class="absolute bottom-4 left-4 bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-full"></span>
+            </div>
+            <div class="p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-gray-100">
+                    <div>
+                        <h3 id="detail-title" class="text-2xl font-extrabold text-gray-900"></h3>
+                        <p id="detail-location" class="text-sm text-gray-500 flex items-center gap-1 mt-1"></p>
+                    </div>
+                    <div id="detail-price" class="text-2xl font-extrabold text-indigo-600"></div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 my-5 bg-gray-50 p-4 rounded-2xl text-center">
+                    <div>
+                        <span class="block text-xs text-gray-400 font-semibold">Xonalar</span>
+                        <span id="detail-beds" class="font-bold text-gray-900 text-sm"></span>
+                    </div>
+                    <div class="border-x border-gray-200">
+                        <span class="block text-xs text-gray-400 font-semibold">Hammom</span>
+                        <span id="detail-baths" class="font-bold text-gray-900 text-sm"></span>
+                    </div>
+                    <div>
+                        <span class="block text-xs text-gray-400 font-semibold">Umumiy maydon</span>
+                        <span id="detail-area" class="font-bold text-gray-900 text-sm"></span>
+                    </div>
+                </div>
+
+                <p id="detail-desc" class="text-sm text-gray-600 leading-relaxed mb-6"></p>
+
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-lg text-xs font-semibold">Wi-Fi</span>
+                    <span class="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-lg text-xs font-semibold">Konditsioner</span>
+                    <span class="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-lg text-xs font-semibold">Mebel bilan</span>
+                    <span class="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-lg text-xs font-semibold">Avtoturargoh</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="tel:+998901234567" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl text-sm flex items-center justify-center gap-2 transition">
+                        <i data-lucide="phone" class="w-4 h-4"></i> Agentga qo'ng'iroq qilish
+                    </a>
+                    <button onclick="bookViewing()" class="flex-1 bg-gray-900 hover:bg-gray-800 text-white font-semibold py-3 rounded-xl text-sm flex items-center justify-center gap-2 transition">
+                        <i data-lucide="calendar" class="w-4 h-4"></i> Ko'rishga yozilish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kirish Modal oynasi -->
+    <div id="authModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-2xl modal-animate">
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">F4</div>
+                    <h3 class="text-lg font-extrabold text-gray-900">Xush kelibsiz!</h3>
+                </div>
+                <button onclick="closeModal('authModal')" class="text-gray-400 hover:text-gray-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handleAuth(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Telefon raqam yoki Email</label>
+                    <input type="text" required placeholder="+998 90 123 45 67" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-indigo-600 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Parol</label>
+                    <input type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-indigo-600 focus:outline-none">
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl text-sm transition shadow-md shadow-indigo-100">
+                    Tizimga kirish
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bildirishnoma -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-gray-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-msg">Muvaffaqiyatli bajarildi!</span>
+    </div>
+
+    <!-- JavaScript Mantiq (Sayt har qanday muhitda to'liq ishlashi uchun) -->
+    <script>
+        const API_URL = 'http://localhost:5000/api/properties';
+
+        let propertiesData = [
+            {
+                id: 1,
+                title: "Skyper Pool Apartment",
+                listing_type: "rent",
+                category: "Apartments",
+                price: 1200,
+                location: "Tashkent City, Shayxontohur",
+                bedrooms: 3,
+                bathrooms: 2,
+                area_sqft: 130,
+                badge: "Featured",
+                badgeColor: "bg-indigo-600",
+                description: "Tashkent City bog'iga qaragan panoramali derazalarga ega, barcha zamonaviy maishiy texnika va mebellar bilan jihozlangan shinam kvartira.",
+                image_url: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 2,
+                title: "Luxury Villa in Mirzo Ulugbek",
+                listing_type: "buy",
+                category: "Villas",
+                price: 275000,
+                location: "Qorasuv-1, Mirzo Ulug'bek",
+                bedrooms: 4,
+                bathrooms: 4,
+                area_sqft: 250,
+                badge: "New",
+                badgeColor: "bg-emerald-500",
+                description: "Sokin mahallada joylashgan, yozgi basseyn, yashil hovli va 2 ta mashina uchun yopiq garajga ega hashamatli uy.",
+                image_url: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 3,
+                title: "Cedar Residence",
+                listing_type: "rent",
+                category: "Apartments",
+                price: 850,
+                location: "Yunusobod, Bodomzor",
+                bedrooms: 2,
+                bathrooms: 2,
+                area_sqft: 90,
+                badge: "Popular",
+                badgeColor: "bg-amber-500",
+                description: "Bodomzor metrosidan 3 daqiqalik piyoda masofada. Oilaviy yashash uchun juda qulay va xavfsiz turar-joy majmuasi.",
+                image_url: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 4,
+                title: "Lakeside Apartment",
+                listing_type: "rent",
+                category: "Apartments",
+                price: 1450,
+                location: "Yakkasaroy, Seoul Mun",
+                bedrooms: 3,
+                bathrooms: 3,
+                area_sqft: 150,
+                badge: "New",
+                badgeColor: "bg-emerald-500",
+                description: "Anhor kanali bo'yida joylashgan, zamonaviy dizayndagi keng kvartira. Yaqin atrofda restoranlar, supermarket va fitness markazi mavjud.",
+                image_url: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 5,
+                title: "Nest One Panoramic Studio",
+                listing_type: "rent",
+                category: "Apartments",
+                price: 1600,
+                location: "Shayxontohur, Nest One",
+                bedrooms: 2,
+                bathrooms: 1,
+                area_sqft: 85,
+                badge: "Premium",
+                badgeColor: "bg-purple-600",
+                description: "Osmono'par binoning 28-qavatida joylashgan, butun shahar kaftdek ko'rinadigan smart-kvartira.",
+                image_url: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 6,
+                title: "Green Park Family Townhouse",
+                listing_type: "rent",
+                category: "Villas",
+                price: 2100,
+                location: "Mirzo Ulug'bek, Lokomotiv bog'i",
+                bedrooms: 4,
+                bathrooms: 3,
+                area_sqft: 210,
+                badge: "Featured",
+                badgeColor: "bg-indigo-600",
+                description: "Yashil hududda joylashgan 2 qavatli shinam taunxaus, bolalar maydonchasi va qo'riqlanadigan hudud.",
+                image_url: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 7,
+                title: "IT Park Business Office",
+                listing_type: "commercial",
+                category: "Office",
+                price: 1800,
+                location: "Mirzo Ulug'bek, IT Park",
+                bedrooms: 3,
+                bathrooms: 2,
+                area_sqft: 140,
+                badge: "Hot",
+                badgeColor: "bg-rose-500",
+                description: "IT jamoalar va startaplar uchun tayyor ta'mirlangan, tezkor internetga ega zamonaviy ofis.",
+                image_url: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                id: 8,
+                title: "Boulevard Loft Apartment",
+                listing_type: "rent",
+                category: "Apartments",
+                price: 1100,
+                location: "Shayxontohur, Boulevard",
+                bedrooms: 2,
+                bathrooms: 2,
+                area_sqft: 95,
+                badge: "Popular",
+                badgeColor: "bg-amber-500",
+                description: "Yevropa uslubidagi sayilgoh ko'chasida joylashgan, baland shiftli va yorug' kvartira.",
+                image_url: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        let currentType = 'all';
+        let favorites = [];
+
+        async function fetchPropertiesFromBackend() {
+            try {
+                const response = await fetch(API_URL);
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.success && result.data.length > 0) {
+                        propertiesData = result.data;
+                    }
+                }
+            } catch (error) {
+                console.log("Lokal ma'lumotlar ishlatilmoqda.");
+            }
+            renderProperties(propertiesData);
+        }
+
+        function renderProperties(list) {
+            const grid = document.getElementById('properties-grid');
+            const countText = document.getElementById('results-count');
+            if (!grid) return;
+
+            grid.innerHTML = '';
+            countText.textContent = `Jami ${list.length} ta mos e'lon topildi`;
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500">Afsuski, qidiruv bo'yicha uylar topilmadi. Filterni o'zgartirib ko'ring.</div>`;
+                return;
+            }
+
+            list.forEach(item => {
+                const isFav = favorites.includes(item.id);
+                const priceFormatted = item.listing_type === 'rent' 
+                    ? `$${item.price.toLocaleString()} <span class="text-xs font-normal text-gray-400">/oyiga</span>` 
+                    : `$${item.price.toLocaleString()}`;
+
+                grid.innerHTML += `
+                    <div onclick="openPropertyDetail(${item.id})" class="cursor-pointer bg-white rounded-2xl border border-gray-100 overflow-hidden card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-52 bg-gray-100 overflow-hidden">
+                                <img src="${item.image_url}" onerror="this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80'" alt="${item.title}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                                <span class="absolute top-3 left-3 ${item.badgeColor || 'bg-indigo-600'} text-white text-[11px] font-bold px-3 py-1 rounded-full">
+                                    ${item.badge || 'New'}
+                                </span>
+                                <button onclick="toggleLike(event, ${item.id})" class="absolute top-3 right-3 w-8 h-8 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center ${isFav ? 'text-rose-500' : 'text-gray-600'} hover:text-rose-500 transition shadow-sm">
+                                    <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-rose-500' : ''}"></i>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-bold text-gray-900 text-base line-clamp-1">${item.title}</h3>
+                                <p class="text-xs text-gray-500 flex items-center gap-1 mt-1">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gray-400"></i> ${item.location}
+                                </p>
+                                <div class="mt-3 text-lg font-extrabold text-indigo-600">
+                                    ${priceFormatted}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="px-5 py-3.5 bg-gray-50/70 border-t border-gray-100 flex items-center justify-between text-xs font-medium text-gray-600">
+                            <span class="flex items-center gap-1"><i data-lucide="bed-double" class="w-3.5 h-3.5 text-gray-400"></i> ${item.bedrooms} xona</span>
+                            <span class="flex items-center gap-1"><i data-lucide="bath" class="w-3.5 h-3.5 text-gray-400"></i> ${item.bathrooms} hammom</span>
+                            <span class="flex items-center gap-1"><i data-lucide="maximize" class="w-3.5 h-3.5 text-gray-400"></i> ${item.area_sqft} m²</span>
+                        </div>
+                    </div>
+                `;
+            });
+            lucide.createIcons();
+        }
+
+        function setListingType(type) {
+            currentType = type;
+            ['rent', 'buy', 'commercial'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === type) {
+                    btn.className = "px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition";
+                } else {
+                    btn.className = "px-5 py-2 rounded-xl text-sm font-semibold text-gray-700 hover:bg-white/60 transition";
+                }
+            });
+            filterProperties();
+        }
+
+        function filterProperties() {
+            const loc = document.getElementById('search-location').value.toLowerCase();
+            const cat = document.getElementById('search-category').value;
+            const maxPrice = document.getElementById('search-price').value;
+
+            const filtered = propertiesData.filter(p => {
+                const matchType = currentType === 'all' || p.listing_type === currentType;
+                const matchLoc = !loc || p.location.toLowerCase().includes(loc) || p.title.toLowerCase().includes(loc);
+                const matchCat = cat === 'All' || p.category === cat;
+                const matchPrice = !maxPrice || p.price <= Number(maxPrice);
+                return matchType && matchLoc && matchCat && matchPrice;
+            });
+
+            renderProperties(filtered);
+        }
+
+        function quickCategory(cat) {
+            document.getElementById('search-category').value = cat;
+            currentType = 'all';
+            filterProperties();
+            document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetFilters() {
+            currentType = 'all';
+            document.getElementById('search-location').value = '';
+            document.getElementById('search-category').value = 'All';
+            document.getElementById('search-price').value = '';
+            renderProperties(propertiesData);
+        }
+
+        function toggleLike(event, id) {
+            event.stopPropagation();
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(favId => favId !== id);
+                showToast("Saqlanganlardan olib tashlandi");
+            } else {
+                favorites.push(id);
+                showToast("Saqlanganlarga qo'shildi!");
+            }
+            const badge = document.getElementById('fav-count');
+            badge.textContent = favorites.length;
+            badge.classList.toggle('hidden', favorites.length === 0);
+            renderProperties(propertiesData);
+        }
+
+        function filterFavorites() {
+            if (favorites.length === 0) {
+                showToast("Hozircha saqlangan uylar yo'q");
+                return;
+            }
+            const favList = propertiesData.filter(p => favorites.includes(p.id));
+            renderProperties(favList);
+            document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openPropertyDetail(id) {
+            const prop = propertiesData.find(p => p.id === id);
+            if (!prop) return;
+
+            document.getElementById('detail-img').src = prop.image_url;
+            document.getElementById('detail-badge').textContent = prop.badge || 'Top';
+            document.getElementById('detail-title').textContent = prop.title;
+            document.getElementById('detail-location').innerHTML = `<i data-lucide="map-pin" class="w-4 h-4 text-indigo-600"></i> ${prop.location}`;
+            document.getElementById('detail-price').innerHTML = prop.listing_type === 'rent' ? `$${prop.price.toLocaleString()}/oy` : `$${prop.price.toLocaleString()}`;
+            document.getElementById('detail-beds').textContent = `${prop.bedrooms} ta xona`;
+            document.getElementById('detail-baths').textContent = `${prop.bathrooms} ta hammom`;
+            document.getElementById('detail-area').textContent = `${prop.area_sqft} m²`;
+            document.getElementById('detail-desc').textContent = prop.description || "Barcha sharoitlarga ega shinam xonadon.";
+
+            openModal('detailModal');
+            lucide.createIcons();
+        }
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function addNewProperty(e) {
+            e.preventDefault();
+            const newProp = {
+                id: propertiesData.length + 1,
+                title: document.getElementById('new-title').value,
+                location: document.getElementById('new-location').value,
+                city: "Toshkent",
+                listing_type: document.getElementById('new-type').value,
+                category: document.getElementById('new-category').value,
+                price: Number(document.getElementById('new-price').value),
+                bedrooms: Number(document.getElementById('new-beds').value),
+                bathrooms: 1,
+                area_sqft: Number(document.getElementById('new-area').value),
+                description: document.getElementById('new-desc').value,
+                badge: "New",
+                badgeColor: "bg-emerald-500",
+                image_url: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80"
+            };
+
+            try {
+                await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newProp)
+                });
+            } catch (err) {
+                console.log("Lokal ro'yxatga qo'shildi");
+            }
+
+            propertiesData.unshift(newProp);
+            renderProperties(propertiesData);
+            closeModal('addModal');
+            showToast("Yangi e'lon muvaffaqiyatli joylandi!");
+            e.target.reset();
+        }
+
+        function handleAuth(e) {
+            e.preventDefault();
+            closeModal('authModal');
+            showToast("Tizimga muvaffaqiyatli kirdingiz!");
+        }
+
+        function bookViewing() {
+            closeModal('detailModal');
+            showToast("So'rovingiz qabul qilindi! Agent tez orada bog'lanadi.");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            fetchPropertiesFromBackend();
+        });
+    </script>
 </body>
 </html>
